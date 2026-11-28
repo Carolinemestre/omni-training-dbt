@@ -1,0 +1,21 @@
+# Copy this file to ~/.dbt/profiles.yml (or keep it at the project root as profiles.yml, it is git-ignored).
+# Authentication: run `gcloud auth application-default login` first.
+
+omni_training:
+  target: prod
+  outputs:
+    prod:
+      type: bigquery
+      method: oauth
+      project: semanticlayer
+      dataset: ecommerce_dbt_prod
+      location: EU
+      threads: 4
+
+    dev:
+      type: bigquery
+      method: oauth
+      project: semanticlayer
+      dataset: ecommerce_dbt_dev_caroline
+      location: EU
+      threads: 4

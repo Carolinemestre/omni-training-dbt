@@ -1,0 +1,20 @@
+name: omni_training
+version: "1.0.0"
+config-version: 2
+
+profile: omni_training
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  omni_training:
+    +materialized: view
+    # Push dbt descriptions to BigQuery too (table and column descriptions)
+    +persist_docs:
+      relation: true
+      columns: true
