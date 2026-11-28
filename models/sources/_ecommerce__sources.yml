@@ -1,0 +1,175 @@
+version: 2
+
+sources:
+  - name: ecommerce
+    description: "Raw e-commerce data (fictional clothing retailer), loaded into BigQuery. Read-only source for this project."
+    database: semanticlayer
+    schema: ecommerce
+    tables:
+      - name: distribution_centers
+        description: "Distribution centers (warehouses) with their name and location. One row per distribution center."
+        columns:
+          - name: id
+            description: "Unique identifier of the distribution center."
+          - name: name
+            description: "Name of the distribution center (usually its city and state)."
+          - name: latitude
+            description: "Latitude of the distribution center."
+          - name: longitude
+            description: "Longitude of the distribution center."
+      - name: events
+        description: "Website events (page views, cart actions, purchases...) with session, traffic source and location info. One row per event."
+        columns:
+          - name: id
+            description: "Unique identifier of the event."
+          - name: user_id
+            description: "ID of the user who triggered the event. Empty for visitors who are not logged in. Links to users.id."
+          - name: sequence_number
+            description: "Position of the event within its session (1 = first event)."
+          - name: session_id
+            description: "ID of the browsing session the event belongs to."
+          - name: created_at
+            description: "Date and time when the event happened."
+          - name: ip_address
+            description: "IP address of the visitor."
+          - name: city
+            description: "City of the visitor."
+          - name: state
+            description: "State or region of the visitor."
+          - name: postal_code
+            description: "Postal code of the visitor."
+          - name: browser
+            description: "Web browser used (Chrome, Safari, Firefox, IE, Other)."
+          - name: traffic_source
+            description: "Channel that brought the visitor to the site for this session (Adwords, Facebook, Email, YouTube, Organic)."
+          - name: uri
+            description: "Page path visited on the website."
+          - name: event_type
+            description: "Type of event: home, department, product, cart, purchase or cancel."
+      - name: inventory_items
+        description: "Physical stock items with their product details, cost, and when they were received and sold. One row per inventory item."
+        columns:
+          - name: id
+            description: "Unique identifier of the inventory item."
+          - name: product_id
+            description: "ID of the product this item is a unit of. Links to products.id."
+          - name: created_at
+            description: "Date and time when the item entered the inventory."
+          - name: sold_at
+            description: "Date and time when the item was sold. Empty if still in stock."
+          - name: cost
+            description: "Cost of the item for the company (purchase cost)."
+          - name: product_category
+            description: "Category of the product (copied from products)."
+          - name: product_name
+            description: "Name of the product (copied from products)."
+          - name: product_brand
+            description: "Brand of the product (copied from products)."
+          - name: product_retail_price
+            description: "Retail price of the product (copied from products)."
+          - name: product_department
+            description: "Department of the product: Women or Men (copied from products)."
+          - name: product_sku
+            description: "SKU code of the product (copied from products)."
+          - name: product_distribution_center_id
+            description: "ID of the distribution center that holds the item. Links to distribution_centers.id."
+      - name: order_items
+        description: "Items within customer orders, with status, sale price and shipping dates. One row per item in an order."
+        columns:
+          - name: id
+            description: "Unique identifier of the order item."
+          - name: order_id
+            description: "ID of the order this item belongs to. Links to orders.order_id."
+          - name: user_id
+            description: "ID of the customer who placed the order. Links to users.id."
+          - name: product_id
+            description: "ID of the product ordered. Links to products.id."
+          - name: inventory_item_id
+            description: "ID of the physical inventory item sold. Links to inventory_items.id."
+          - name: status
+            description: "Status of the item: Processing, Shipped, Complete, Cancelled or Returned."
+          - name: created_at
+            description: "Date and time when the item was ordered."
+          - name: shipped_at
+            description: "Date and time when the item was shipped. Empty if not shipped yet."
+          - name: delivered_at
+            description: "Date and time when the item was delivered. Empty if not delivered yet."
+          - name: returned_at
+            description: "Date and time when the item was returned. Empty if not returned."
+          - name: sale_price
+            description: "Price paid by the customer for this item."
+      - name: orders
+        description: "Customer orders with status, number of items and shipping dates. One row per order."
+        columns:
+          - name: order_id
+            description: "Unique identifier of the order."
+          - name: user_id
+            description: "ID of the customer who placed the order. Links to users.id."
+          - name: status
+            description: "Status of the order: Processing, Shipped, Complete, Cancelled or Returned."
+          - name: gender
+            description: "Gender of the customer (F or M)."
+          - name: created_at
+            description: "Date and time when the order was placed."
+          - name: returned_at
+            description: "Date and time when the order was returned. Empty if not returned."
+          - name: shipped_at
+            description: "Date and time when the order was shipped. Empty if not shipped yet."
+          - name: delivered_at
+            description: "Date and time when the order was delivered. Empty if not delivered yet."
+          - name: num_of_item
+            description: "Number of items in the order."
+      - name: products
+        description: "Product catalog with category, brand, department, cost and retail price. One row per product."
+        columns:
+          - name: id
+            description: "Unique identifier of the product."
+          - name: cost
+            description: "Cost of the product for the company (purchase cost)."
+          - name: category
+            description: "Product category (for example Jeans, Swim, Accessories)."
+          - name: name
+            description: "Name of the product."
+          - name: brand
+            description: "Brand of the product."
+          - name: retail_price
+            description: "Listed selling price of the product."
+          - name: department
+            description: "Department of the product: Women or Men."
+          - name: sku
+            description: "SKU code of the product."
+          - name: distribution_center_id
+            description: "ID of the distribution center that stocks the product. Links to distribution_centers.id."
+      - name: users
+        description: "Customer accounts with profile, address and acquisition source. One row per user."
+        columns:
+          - name: id
+            description: "Unique identifier of the user."
+          - name: first_name
+            description: "First name of the user."
+          - name: last_name
+            description: "Last name of the user."
+          - name: email
+            description: "Email address of the user."
+          - name: age
+            description: "Age of the user in years."
+          - name: gender
+            description: "Gender of the user (F or M)."
+          - name: state
+            description: "State or region where the user lives."
+          - name: street_address
+            description: "Street address of the user."
+          - name: postal_code
+            description: "Postal code of the user."
+          - name: city
+            description: "City where the user lives."
+          - name: country
+            description: "Country where the user lives."
+          - name: latitude
+            description: "Latitude of the user address."
+          - name: longitude
+            description: "Longitude of the user address."
+          - name: traffic_source
+            description: "Channel through which the user first signed up (Search, Email, Organic, Display, Facebook)."
+          - name: created_at
+            description: "Date and time when the user account was created."
