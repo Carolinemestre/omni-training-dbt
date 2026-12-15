@@ -1,0 +1,57 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__events
+description: Website events (page views, cart actions, purchases...) with
+  session, traffic source and location info. One row per event.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: events
+
+dimensions:
+  id:
+    format: ID
+    description: Unique identifier of the event.
+    primary_key: true
+
+  user_id:
+    format: ID
+    description: ID of the user who triggered the event. Empty for visitors who are
+      not logged in. Links to users.id.
+
+  sequence_number:
+    description: Position of the event within its session (1 = first event).
+
+  session_id:
+    format: ID
+    description: ID of the browsing session the event belongs to.
+
+  created_at:
+    description: Date and time when the event happened.
+
+  ip_address:
+    description: IP address of the visitor.
+
+  city:
+    description: City of the visitor.
+
+  state:
+    description: State or region of the visitor.
+
+  postal_code:
+    description: Postal code of the visitor.
+
+  browser:
+    description: Web browser used (Chrome, Safari, Firefox, IE, Other).
+
+  traffic_source:
+    description: Channel that brought the visitor to the site for this session
+      (Adwords, Facebook, Email, YouTube, Organic).
+
+  uri:
+    description: Page path visited on the website.
+
+  event_type:
+    description: "Type of event: home, department, product, cart, purchase or cancel."
+
+measures:
+  count:
+    aggregate_type: count

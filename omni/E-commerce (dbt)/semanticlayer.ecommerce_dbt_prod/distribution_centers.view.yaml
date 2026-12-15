@@ -1,0 +1,26 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__distribution_centers
+description: Distribution centers (warehouses) with their name and location. One
+  row per distribution center.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: distribution_centers
+
+dimensions:
+  id:
+    format: ID
+    description: Unique identifier of the distribution center.
+    primary_key: true
+
+  name:
+    description: Name of the distribution center (usually its city and state).
+
+  latitude:
+    description: Latitude of the distribution center.
+
+  longitude:
+    description: Longitude of the distribution center.
+
+measures:
+  count:
+    aggregate_type: count

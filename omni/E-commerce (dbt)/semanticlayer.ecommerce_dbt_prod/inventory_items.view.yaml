@@ -1,0 +1,53 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__inventory_items
+description: Physical stock items with their product details, cost, and when
+  they were received and sold. One row per inventory item.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: inventory_items
+
+dimensions:
+  id:
+    format: ID
+    description: Unique identifier of the inventory item.
+    primary_key: true
+
+  product_id:
+    format: ID
+    description: ID of the product this item is a unit of. Links to products.id.
+
+  created_at:
+    description: Date and time when the item entered the inventory.
+
+  sold_at:
+    description: Date and time when the item was sold. Empty if still in stock.
+
+  cost:
+    description: Cost of the item for the company (purchase cost).
+
+  product_category:
+    description: Category of the product (copied from products).
+
+  product_name:
+    description: Name of the product (copied from products).
+
+  product_brand:
+    description: Brand of the product (copied from products).
+
+  product_retail_price:
+    description: Retail price of the product (copied from products).
+
+  product_department:
+    description: "Department of the product: Women or Men (copied from products)."
+
+  product_sku:
+    description: SKU code of the product (copied from products).
+
+  product_distribution_center_id:
+    format: ID
+    description: ID of the distribution center that holds the item. Links to
+      distribution_centers.id.
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,43 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__products
+description: Product catalog with category, brand, department, cost and retail
+  price. One row per product.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: products
+
+dimensions:
+  id:
+    format: ID
+    description: Unique identifier of the product.
+    primary_key: true
+
+  cost:
+    description: Cost of the product for the company (purchase cost).
+
+  category:
+    description: Product category (for example Jeans, Swim, Accessories).
+
+  name:
+    description: Name of the product.
+
+  brand:
+    description: Brand of the product.
+
+  retail_price:
+    description: Listed selling price of the product.
+
+  department:
+    description: "Department of the product: Women or Men."
+
+  sku:
+    description: SKU code of the product.
+
+  distribution_center_id:
+    format: ID
+    description: ID of the distribution center that stocks the product. Links to
+      distribution_centers.id.
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,43 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__orders
+description: Customer orders with status, number of items and shipping dates.
+  One row per order.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: orders
+
+dimensions:
+  order_id:
+    format: ID
+    description: Unique identifier of the order.
+    primary_key: true
+
+  user_id:
+    format: ID
+    description: ID of the customer who placed the order. Links to users.id.
+
+  status:
+    description: "Status of the order: Processing, Shipped, Complete, Cancelled or
+      Returned."
+
+  gender:
+    description: Gender of the customer (F or M).
+
+  created_at:
+    description: Date and time when the order was placed.
+
+  returned_at:
+    description: Date and time when the order was returned. Empty if not returned.
+
+  shipped_at:
+    description: Date and time when the order was shipped. Empty if not shipped yet.
+
+  delivered_at:
+    description: Date and time when the order was delivered. Empty if not delivered yet.
+
+  num_of_item:
+    description: Number of items in the order.
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,60 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__users
+description: Customer accounts with profile, address and acquisition source. One
+  row per user.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: users
+
+dimensions:
+  id:
+    format: ID
+    description: Unique identifier of the user.
+    primary_key: true
+
+  first_name:
+    description: First name of the user.
+
+  last_name:
+    description: Last name of the user.
+
+  email:
+    description: Email address of the user.
+
+  age:
+    description: Age of the user in years.
+
+  gender:
+    description: Gender of the user (F or M).
+
+  state:
+    description: State or region where the user lives.
+
+  street_address:
+    description: Street address of the user.
+
+  postal_code:
+    description: Postal code of the user.
+
+  city:
+    description: City where the user lives.
+
+  country:
+    description: Country where the user lives.
+
+  latitude:
+    description: Latitude of the user address.
+
+  longitude:
+    description: Longitude of the user address.
+
+  traffic_source:
+    description: Channel through which the user first signed up (Search, Email,
+      Organic, Display, Facebook).
+
+  created_at:
+    description: Date and time when the user account was created.
+
+measures:
+  count:
+    aggregate_type: count

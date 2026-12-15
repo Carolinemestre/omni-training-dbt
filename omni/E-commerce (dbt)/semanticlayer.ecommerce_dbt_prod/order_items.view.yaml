@@ -1,0 +1,51 @@
+# Reference this view as semanticlayer_ecommerce_dbt_prod__order_items
+description: Items within customer orders, with status, sale price and shipping
+  dates. One row per item in an order.
+
+catalog: semanticlayer
+schema: ecommerce_dbt_prod
+table_name: order_items
+
+dimensions:
+  id:
+    format: ID
+    description: Unique identifier of the order item.
+    primary_key: true
+
+  order_id:
+    format: ID
+    description: ID of the order this item belongs to. Links to orders.order_id.
+
+  user_id:
+    format: ID
+    description: ID of the customer who placed the order. Links to users.id.
+
+  product_id:
+    format: ID
+    description: ID of the product ordered. Links to products.id.
+
+  inventory_item_id:
+    format: ID
+    description: ID of the physical inventory item sold. Links to inventory_items.id.
+
+  status:
+    description: "Status of the item: Processing, Shipped, Complete, Cancelled or Returned."
+
+  created_at:
+    description: Date and time when the item was ordered.
+
+  shipped_at:
+    description: Date and time when the item was shipped. Empty if not shipped yet.
+
+  delivered_at:
+    description: Date and time when the item was delivered. Empty if not delivered yet.
+
+  returned_at:
+    description: Date and time when the item was returned. Empty if not returned.
+
+  sale_price:
+    description: Price paid by the customer for this item.
+
+measures:
+  count:
+    aggregate_type: count
