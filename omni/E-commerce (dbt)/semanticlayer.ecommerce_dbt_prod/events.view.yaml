@@ -1,4 +1,5 @@
 # Reference this view as semanticlayer_ecommerce_dbt_prod__events
+#This description was pulled from dbt.
 description: Website events (page views, cart actions, purchases...) with
   session, traffic source and location info. One row per event.
 
@@ -9,49 +10,74 @@ table_name: events
 dimensions:
   id:
     format: ID
+    #This description was pulled from dbt.
     description: Unique identifier of the event.
     primary_key: true
 
   user_id:
     format: ID
+    #This description was pulled from dbt.
     description: ID of the user who triggered the event. Empty for visitors who are
       not logged in. Links to users.id.
 
   sequence_number:
+    #This description was pulled from dbt.
     description: Position of the event within its session (1 = first event).
 
   session_id:
     format: ID
+    #This description was pulled from dbt.
     description: ID of the browsing session the event belongs to.
 
   created_at:
+    #This description was pulled from dbt.
     description: Date and time when the event happened.
 
   ip_address:
+    #This description was pulled from dbt.
     description: IP address of the visitor.
 
   city:
+    #This description was pulled from dbt.
     description: City of the visitor.
 
   state:
+    #This description was pulled from dbt.
     description: State or region of the visitor.
 
   postal_code:
+    #This description was pulled from dbt.
     description: Postal code of the visitor.
 
   browser:
+    #This description was pulled from dbt.
     description: Web browser used (Chrome, Safari, Firefox, IE, Other).
 
   traffic_source:
+    #This description was pulled from dbt.
     description: Channel that brought the visitor to the site for this session
       (Adwords, Facebook, Email, YouTube, Organic).
 
   uri:
+    #This description was pulled from dbt.
     description: Page path visited on the website.
 
   event_type:
+    #This description was pulled from dbt.
     description: "Type of event: home, department, product, cart, purchase or cancel."
 
 measures:
   count:
     aggregate_type: count
+
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: events
+  target_schema: ecommerce_dbt_prod
+  description: Website events (page views, cart actions, purchases...) with
+    session, traffic source and location info. One row per event.
+  config:
+    materialized: view
+  code: |-
+    select *
+    from {{ source('ecommerce', 'events') }}

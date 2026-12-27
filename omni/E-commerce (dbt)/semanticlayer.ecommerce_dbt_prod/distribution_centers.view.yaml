@@ -1,4 +1,5 @@
 # Reference this view as semanticlayer_ecommerce_dbt_prod__distribution_centers
+#This description was pulled from dbt.
 description: Distribution centers (warehouses) with their name and location. One
   row per distribution center.
 
@@ -9,18 +10,34 @@ table_name: distribution_centers
 dimensions:
   id:
     format: ID
+    #This description was pulled from dbt.
     description: Unique identifier of the distribution center.
     primary_key: true
 
   name:
+    #This description was pulled from dbt.
     description: Name of the distribution center (usually its city and state).
 
   latitude:
+    #This description was pulled from dbt.
     description: Latitude of the distribution center.
 
   longitude:
+    #This description was pulled from dbt.
     description: Longitude of the distribution center.
 
 measures:
   count:
     aggregate_type: count
+
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: distribution_centers
+  target_schema: ecommerce_dbt_prod
+  description: Distribution centers (warehouses) with their name and location. One
+    row per distribution center.
+  config:
+    materialized: view
+  code: |-
+    select *
+    from {{ source('ecommerce', 'distribution_centers') }}

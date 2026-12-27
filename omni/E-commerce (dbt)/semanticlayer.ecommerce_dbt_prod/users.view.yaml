@@ -1,4 +1,5 @@
 # Reference this view as semanticlayer_ecommerce_dbt_prod__users
+#This description was pulled from dbt.
 description: Customer accounts with profile, address and acquisition source. One
   row per user.
 
@@ -9,52 +10,79 @@ table_name: users
 dimensions:
   id:
     format: ID
+    #This description was pulled from dbt.
     description: Unique identifier of the user.
     primary_key: true
 
   first_name:
+    #This description was pulled from dbt.
     description: First name of the user.
 
   last_name:
+    #This description was pulled from dbt.
     description: Last name of the user.
 
   email:
+    #This description was pulled from dbt.
     description: Email address of the user.
 
   age:
+    #This description was pulled from dbt.
     description: Age of the user in years.
 
   gender:
+    #This description was pulled from dbt.
     description: Gender of the user (F or M).
 
   state:
+    #This description was pulled from dbt.
     description: State or region where the user lives.
 
   street_address:
+    #This description was pulled from dbt.
     description: Street address of the user.
 
   postal_code:
+    #This description was pulled from dbt.
     description: Postal code of the user.
 
   city:
+    #This description was pulled from dbt.
     description: City where the user lives.
 
   country:
+    #This description was pulled from dbt.
     description: Country where the user lives.
 
   latitude:
+    #This description was pulled from dbt.
     description: Latitude of the user address.
 
   longitude:
+    #This description was pulled from dbt.
     description: Longitude of the user address.
 
   traffic_source:
+    #This description was pulled from dbt.
     description: Channel through which the user first signed up (Search, Email,
       Organic, Display, Facebook).
 
   created_at:
+    #This description was pulled from dbt.
     description: Date and time when the user account was created.
 
 measures:
   count:
     aggregate_type: count
+
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: users
+  target_schema: ecommerce_dbt_prod
+  description: Customer accounts with profile, address and acquisition source. One
+    row per user.
+  config:
+    materialized: view
+  code: |-
+    select *
+    from {{ source('ecommerce', 'users') }}
